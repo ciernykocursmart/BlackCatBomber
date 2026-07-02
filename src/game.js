@@ -26,8 +26,8 @@ let grid = [];
 let player = {
     x: 0,
     y: 0,
-    width: 32,
-    height: 32,
+    width: 26,
+    height: 26,
     speed: 3,
     baseSpeed: 3,
     bombsPlaced: 0,
@@ -160,7 +160,7 @@ function spawnEntities() {
 
 // 3. Collision Detection Core Mechanics
 
-function isColliding(x, y, width, height, ignoreBombsCell = null) {
+function isColliding(x, y, width, height, isPlayer = false) {
     // 1. Grid coordinates overlaps
     const leftCol = Math.floor(x / CELL_SIZE);
     const rightCol = Math.floor((x + width - 1) / CELL_SIZE);
@@ -183,8 +183,8 @@ function isColliding(x, y, width, height, ignoreBombsCell = null) {
     
     // 2. Check solid bombs
     for (let b of bombs) {
-        // If player is currently occupying the bomb cell (after dropping it), ignore collision
-        if (ignoreBombsCell && ignoreBombsCell.col === b.col && ignoreBombsCell.row === b.row) {
+        // If this is a player collision check, skip if the bomb is still marked as walkable
+        if (isPlayer && b.walkable) {
             continue;
         }
         
@@ -235,17 +235,31 @@ function updateGame() {
         player.lastDirection = 'right';
     }
     
-    // Get player's current cell before movement
-    const playerCell = getCellFromRect(player.x, player.y, player.width, player.height);
-    
+    // Update walkable status of active bombs
+    bombs.forEach(b => {
+        if (b.walkable) {
+            const bombLeft = b.col * CELL_SIZE;
+            const bombRight = bombLeft + CELL_SIZE;
+            const bombTop = b.row * CELL_SIZE;
+            const bombBottom = bombTop + CELL_SIZE;
+            
+            // Check if player is no longer overlapping the bomb at all
+            const overlaps = player.x < bombRight && player.x + player.width > bombLeft &&
+                             player.y < bombBottom && player.y + player.height > bombTop;
+            if (!overlaps) {
+                b.walkable = false;
+            }
+        }
+    });
+
     // Apply movement with split axes to slide smoothly against walls
     if (dx !== 0) {
-        if (!isColliding(player.x + dx, player.y, player.width, player.height, playerCell)) {
+        if (!isColliding(player.x + dx, player.y, player.width, player.height, true)) {
             player.x += dx;
         }
     }
     if (dy !== 0) {
-        if (!isColliding(player.x, player.y + dy, player.width, player.height, playerCell)) {
+        if (!isColliding(player.x, player.y + dy, player.width, player.height, true)) {
             player.y += dy;
         }
     }
@@ -473,13 +487,13 @@ function takeDamage() {
         const flashInterval = setInterval(() => {
             flashCount++;
             if (flashCount % 2 === 0) {
-                player.width = 32; // Normal drawing helper
+                player.width = 26; // Normal drawing helper
             } else {
                 player.width = 0;  // Invisible helper
             }
             if (flashCount >= 10) {
                 clearInterval(flashInterval);
-                player.width = 32;
+                player.width = 26;
                 isInvulnerable = false;
             }
         }, 150);
@@ -502,7 +516,8 @@ function dropBomb() {
         col: pCell.col,
         row: pCell.row,
         timer: 2300, // 2.3 seconds
-        range: player.blastRange
+        range: player.blastRange,
+        walkable: true
     });
     
     player.bombsPlaced++;
