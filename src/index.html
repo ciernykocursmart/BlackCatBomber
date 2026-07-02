@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Cat Bomber: Meow Cozy Blast 🐾💣</title>
+    <!-- Google Playful Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Ad Banner (Simulated Google AdSense Slot) -->
+        <div id="ad-banner" class="ad-slot glass">
+            <span class="ad-label">Google AdSense Sponsor</span>
+            <span class="ad-content">🐱 Get cozy cat toys at 20% off! Use code MEOW | Ads by Google</span>
+            <button id="close-ad-btn" class="ad-close-btn" title="Remove ads by upgrading to Pro">✕</button>
+        </div>
+
+        <header>
+            <div class="title-row">
+                <h1 class="bounce-title">Black Cat Bomber <span class="bomb-icon">💣</span></h1>
+                <button id="pro-badge" class="pro-badge hidden">PRO VERSION 💎</button>
+            </div>
+            <p class="subtitle">Explode obstacles, find the hidden cat bed, and dodge the mice!</p>
+        </header>
+
+        <!-- Main Panel -->
+        <div class="main-panel">
+            <!-- Left Side: Powerups Indicators -->
+            <aside class="sidebar left-sidebar glass">
+                <h3>Stats</h3>
+                <div class="stat-row">
+                    <span class="stat-icon">❤️</span>
+                    <span class="stat-lbl">Lives:</span>
+                    <span id="lives-val" class="stat-value">3</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-lbl">Score:</span>
+                    <span id="score-val" class="stat-value">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-icon">🗺️</span>
+                    <span class="stat-lbl">Level:</span>
+                    <span id="level-val" class="stat-value">1</span>
+                </div>
+                
+                <h3 class="powerup-title">Power-ups</h3>
+                <div class="powerup-row">
+                    <span class="powerup-icon">🐟</span>
+                    <span class="powerup-lbl">Max Bombs:</span>
+                    <span id="bombs-limit" class="powerup-value">1</span>
+                </div>
+                <div class="powerup-row">
+                    <span class="powerup-icon">🌿</span>
+                    <span class="powerup-lbl">Blast Range:</span>
+                    <span id="blast-range" class="powerup-value">2</span>
+                </div>
+                <div class="powerup-row">
+                    <span class="powerup-icon">🍼</span>
+                    <span class="powerup-lbl">Cat Speed:</span>
+                    <span id="cat-speed" class="powerup-value">1x</span>
+                </div>
+            </aside>
+
+            <!-- Center Viewport: HTML5 Canvas -->
+            <main class="game-canvas-area glass">
+                <canvas id="game-canvas" width="600" height="520"></canvas>
+            </main>
+
+            <!-- Right Side: Controls and Shop -->
+            <aside class="sidebar right-sidebar glass">
+                <h3>Controls</h3>
+                <button id="restart-btn" class="btn primary-btn">New Game 🔄</button>
+                <button id="sound-btn" class="btn icon-btn">🔊 Sound</button>
+                
+                <h3 class="shop-title">Shop</h3>
+                <button id="open-shop-btn" class="btn shop-btn">
+                    <span>💎 Go Pro Upgrade</span>
+                </button>
+                <p class="shop-hint">Removes ads & unlocks special custom skins!</p>
+            </aside>
+        </div>
+
+        <footer>
+            <p>Made with 💜 for cat lovers by Kocur</p>
+        </footer>
+    </div>
+
+    <!-- Shop Overlay Modal -->
+    <div id="shop-modal" class="modal-overlay hidden">
+        <div class="modal-content glass pop-in">
+            <div class="modal-emoji">💎🐈‍⬛💎</div>
+            <h2>Upgrade to Pro Version!</h2>
+            <p>Unlock the ultimate cozy bomb adventure without any interruptions.</p>
+            
+            <div class="pro-features">
+                <div class="feature-item">
+                    <span class="feature-bullet">✓</span>
+                    <span>No ads forever (removes top banner and rewarded prompts)</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-bullet">✓</span>
+                    <span>Unlock all 4 Premium Cat Skins (Calico, Siamese, Neon)</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-bullet">✓</span>
+                    <span>Access to special infinite survival arcade mode</span>
+                </div>
+            </div>
+
+            <div class="price-tag">$1.99 USD</div>
+
+            <button id="purchase-btn" class="btn primary-btn large-btn">Purchase Now 💳</button>
+            <button id="close-shop-btn" class="btn secondary-btn large-btn">Maybe Later ↩️</button>
+        </div>
+    </div>
+
+    <!-- Game Over / Level Clear Screens -->
+    <div id="game-overlay" class="modal-overlay hidden">
+        <div id="overlay-content" class="modal-content glass pop-in">
+            <div id="overlay-emoji" class="modal-emoji">💀</div>
+            <h2 id="overlay-title">Game Over</h2>
+            <p id="overlay-desc">You got caught by the mice!</p>
+            <button id="overlay-action-btn" class="btn primary-btn large-btn">Try Again 🐾</button>
+        </div>
+    </div>
+
+    <!-- Canvas for Confetti Effects -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

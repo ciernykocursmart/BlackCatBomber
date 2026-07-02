@@ -1,0 +1,36 @@
+{
+  "name": "black-cat-bomber",
+  "version": "1.0.0",
+  "description": "Black Cat Bomber: Meow Cozy Blast - Cozy Maze Arcade Game",
+  "author": "Kocur",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "59513Lukes.BlackCatBomberGame",
+    "productName": "Black Cat Bomber: Meow Cozy Blast",
+    "win": {
+      "target": [
+        "appx"
+      ]
+    },
+    "appx": {
+      "publisher": "CN=5B8EDAC0-7E93-4119-961E-9118180BF0FD",
+      "publisherDisplayName": "Kocur",
+      "identityName": "59513Lukes.BlackCatBomberGame",
+      "applicationId": "MeowCozyBlast"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.0"
+  }
+}
