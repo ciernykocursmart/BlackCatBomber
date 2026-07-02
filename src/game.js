@@ -860,10 +860,22 @@ function levelClear() {
     
     score += 500; // Level completion bonus!
     
-    document.getElementById('overlay-emoji').textContent = '🎉🐈‍⬛';
-    document.getElementById('overlay-title').textContent = 'Level Cleared!';
-    document.getElementById('overlay-desc').textContent = `Cozy exit reached! Level bonus: +500 points.`;
-    document.getElementById('overlay-action-btn').textContent = 'Next Level ⏩';
+    if (currentLevel === 10 && !isProVersion) {
+        document.getElementById('overlay-emoji').textContent = '🔒🐈‍⬛';
+        document.getElementById('overlay-title').textContent = 'Free Version Completed!';
+        document.getElementById('overlay-desc').textContent = 'You cleared all 10 free levels! Upgrade to the Pro Version to unlock levels 11-40, premium skins, and remove ads.';
+        document.getElementById('overlay-action-btn').textContent = 'Upgrade to Pro 💎';
+    } else if (currentLevel === 40) {
+        document.getElementById('overlay-emoji').textContent = '👑🐈‍⬛';
+        document.getElementById('overlay-title').textContent = 'Ultimate Victory!';
+        document.getElementById('overlay-desc').textContent = `Congratulations! You cleared all 40 levels of Meow Cozy Blast! Final Score: ${score}.`;
+        document.getElementById('overlay-action-btn').textContent = 'Play Again 🔄';
+    } else {
+        document.getElementById('overlay-emoji').textContent = '🎉🐈‍⬛';
+        document.getElementById('overlay-title').textContent = 'Level Cleared!';
+        document.getElementById('overlay-desc').textContent = `Cozy exit reached! Level bonus: +500 points.`;
+        document.getElementById('overlay-action-btn').textContent = 'Next Level ⏩';
+    }
     
     document.getElementById('game-overlay').classList.remove('hidden');
 }
@@ -987,6 +999,14 @@ function simulatePurchase() {
     });
     draw();
     
+    // If sitting on Level 10 clear screen, update overlay to let them continue!
+    if (isLevelCleared && currentLevel === 10) {
+        document.getElementById('overlay-emoji').textContent = '🎉🐈‍⬛';
+        document.getElementById('overlay-title').textContent = 'Pro Unlocked!';
+        document.getElementById('overlay-desc').textContent = 'Pro version active! Level 11 is now unlocked. Press Next Level to continue!';
+        document.getElementById('overlay-action-btn').textContent = 'Next Level ⏩';
+    }
+    
     alert("Thank you! Pro Version successfully activated. Custom Calico Cat skin applied! 🐾");
 }
 
@@ -1098,7 +1118,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('overlay-action-btn').addEventListener('click', () => {
         playClick();
         if (isLevelCleared) {
-            advanceNextLevel();
+            if (currentLevel === 10 && !isProVersion) {
+                // Open shop modal for upgrade
+                document.getElementById('shop-modal').classList.remove('hidden');
+            } else if (currentLevel === 40) {
+                // Ultimate victory, restart game
+                startNewGame();
+            } else {
+                advanceNextLevel();
+            }
         } else {
             startNewGame();
         }
