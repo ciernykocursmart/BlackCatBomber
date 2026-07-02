@@ -410,6 +410,57 @@ footer {
     color: var(--text-secondary);
 }
 
+/* Skins Selection Grid */
+.skins-title {
+    margin-top: 20px !important;
+}
+
+.skins-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+    width: 100%;
+}
+
+.skin-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    padding: 8px 4px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.skin-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+}
+
+.skin-btn.active {
+    background: rgba(155, 93, 229, 0.2);
+    border-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 0 8px rgba(155, 93, 229, 0.3);
+}
+
+.skin-btn.locked {
+    opacity: 0.65;
+    background: rgba(13, 10, 27, 0.3);
+}
+
+.skin-btn.locked:hover {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
     .main-panel {

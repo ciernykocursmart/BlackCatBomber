@@ -12,11 +12,29 @@
 </head>
 <body>
     <div class="app-container">
-        <!-- Top Ad Banner (Simulated Google AdSense Slot) -->
+        <!-- Top Ad Banner (Google AdSense Slot) -->
         <div id="ad-banner" class="ad-slot glass">
-            <span class="ad-label">Google AdSense Sponsor</span>
-            <span class="ad-content">🐱 Get cozy cat toys at 20% off! Use code MEOW | Ads by Google</span>
-            <button id="close-ad-btn" class="ad-close-btn" title="Remove ads by upgrading to Pro">✕</button>
+            <button id="close-ad-btn" class="ad-close-btn" title="Remove ads by upgrading to Pro">✕ Close Ad (Go Pro 💎)</button>
+            
+            <!-- GOOGLE ADSENSE CODE: Replace ca-pub-XXXXX with your real AdSense Publisher ID -->
+            <!-- Note: Google Ads only display when run from a verified domain, e.g. https://ciernykocursmart.github.io/BlackCatBomber/ -->
+            <div class="ads-wrapper" style="width: 100%; display: flex; justify-content: center; align-items: center;">
+                <!-- UNCOMMENT this block and replace with your real AdSense unit details
+                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ADSENSE_PUB_ID" crossorigin="anonymous"></script>
+                <ins class="adsbygoogle"
+                     style="display:inline-block;width:728px;height:50px"
+                     data-ad-client="ca-pub-YOUR_ADSENSE_PUB_ID"
+                     data-ad-slot="YOUR_AD_SLOT_ID"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+                -->
+                <!-- Default fallback banner displayed until AdSense script is uncommented -->
+                <div class="ad-fallback-content" style="display: flex; align-items: center; gap: 15px;">
+                    <span class="ad-label">Google AdSense</span>
+                    <span class="ad-text">🐱 Premium Cat Toys & Treats - 20% off with code COZYMEOW!</span>
+                </div>
+            </div>
         </div>
 
         <header>
@@ -81,6 +99,14 @@
                 <h3>Controls</h3>
                 <button id="restart-btn" class="btn primary-btn">New Game 🔄</button>
                 <button id="sound-btn" class="btn icon-btn">🔊 Sound</button>
+                
+                <h3 class="skins-title">Cat Skins</h3>
+                <div class="skins-grid">
+                    <button class="skin-btn active" data-skin="default" title="Classic Black Cat">🐈‍⬛ Black</button>
+                    <button class="skin-btn locked" data-skin="calico" title="Unlock with Pro Upgrade">🔒 Calico</button>
+                    <button class="skin-btn locked" data-skin="siamese" title="Unlock with Pro Upgrade">🔒 Siamese</button>
+                    <button class="skin-btn locked" data-skin="cyber" title="Unlock with Pro Upgrade">🔒 Cyber</button>
+                </div>
                 
                 <h3 class="shop-title">Shop</h3>
                 <button id="open-shop-btn" class="btn shop-btn">

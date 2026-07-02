@@ -952,6 +952,19 @@ function applyProUpgradeUI() {
     document.getElementById('open-shop-btn').classList.add('hidden');
     const hint = document.querySelector('.shop-hint');
     if (hint) hint.textContent = 'Pro Version active! Thank you for your support! 💎';
+    
+    // 4. Unlock all premium skin buttons
+    const skinButtons = document.querySelectorAll('.skin-btn');
+    skinButtons.forEach(btn => {
+        const skin = btn.getAttribute('data-skin');
+        if (skin !== 'default') {
+            btn.classList.remove('locked');
+            // Remove the lock emoji from button text
+            if (skin === 'calico') btn.textContent = '🎨 Calico';
+            if (skin === 'siamese') btn.textContent = '🎨 Siamese';
+            if (skin === 'cyber') btn.textContent = '🎨 Cyber';
+        }
+    });
 }
 
 function simulatePurchase() {
@@ -963,8 +976,15 @@ function simulatePurchase() {
     // Close shop modal
     document.getElementById('shop-modal').classList.add('hidden');
     
-    // Reveal skin selectors in UI or change player skin immediately to Calico!
-    currentSkin = 'calico'; // auto-apply premium skin
+    // Auto-apply Calico skin and mark it active in UI
+    currentSkin = 'calico';
+    const skinButtons = document.querySelectorAll('.skin-btn');
+    skinButtons.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('data-skin') === 'calico') {
+            btn.classList.add('active');
+        }
+    });
     draw();
     
     alert("Thank you! Pro Version successfully activated. Custom Calico Cat skin applied! 🐾");
@@ -1110,6 +1130,26 @@ document.addEventListener('DOMContentLoaded', () => {
         initAudio();
     }, { once: true });
     
+    // Skins selection click listeners
+    const skinButtons = document.querySelectorAll('.skin-btn');
+    skinButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            playClick();
+            const skin = btn.getAttribute('data-skin');
+            
+            if (btn.classList.contains('locked')) {
+                // If skin is locked, open the shop upgrade popup
+                document.getElementById('shop-modal').classList.remove('hidden');
+            } else {
+                // Apply skin
+                currentSkin = skin;
+                skinButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                draw(); // Redraw immediately to reflect new skin
+            }
+        });
+    });
+
     // Start game engine!
     loadPurchaseState();
     startNewGame();
