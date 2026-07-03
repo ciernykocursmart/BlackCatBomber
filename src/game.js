@@ -13,7 +13,7 @@ const ctx = canvas.getContext('2d');
 let currentLevel = 1;
 let score = 0;
 let lives = 3;
-let isProVersion = false;
+let isProVersion = true;
 let currentSkin = 'default'; // 'default', 'calico', 'siamese', 'cyber'
 let isGameOver = false;
 let isLevelCleared = false;
@@ -860,15 +860,10 @@ function levelClear() {
     
     score += 500; // Level completion bonus!
     
-    if (currentLevel === 10 && !isProVersion) {
-        document.getElementById('overlay-emoji').textContent = '🔒🐈‍⬛';
-        document.getElementById('overlay-title').textContent = 'Free Version Completed!';
-        document.getElementById('overlay-desc').textContent = 'You cleared all 10 free levels! Upgrade to the Pro Version to unlock levels 11-40, premium skins, and remove ads.';
-        document.getElementById('overlay-action-btn').textContent = 'Upgrade to Pro 💎';
-    } else if (currentLevel === 40) {
+    if (currentLevel === 40) {
         document.getElementById('overlay-emoji').textContent = '👑🐈‍⬛';
         document.getElementById('overlay-title').textContent = 'Ultimate Victory!';
-        document.getElementById('overlay-desc').textContent = `Congratulations! You cleared all 40 levels of Meow Cozy Blast! Final Score: ${score}.`;
+        document.getElementById('overlay-desc').textContent = `Congratulations! You cleared all 40 levels of Meow Cozy Blast Pro! Final Score: ${score}.`;
         document.getElementById('overlay-action-btn').textContent = 'Play Again 🔄';
     } else {
         document.getElementById('overlay-emoji').textContent = '🎉🐈‍⬛';
@@ -941,139 +936,8 @@ function stopTimer() {
     }
 }
 
-// 10. Monetization simulated purchase flow
-
-// Load Pro version status from LocalStorage
-function loadPurchaseState() {
-    // 1. Check local storage first for fast load
-    const saved = localStorage.getItem('black_cat_bomber_pro');
-    if (saved === 'true') {
-        isProVersion = true;
-        applyProUpgradeUI();
-        return;
-    }
-
-    // 2. If running inside a Windows AppX container, query active license from MS Store API
-    if (typeof Windows !== 'undefined' && Windows.Services && Windows.Services.Store) {
-        try {
-            const storeContext = Windows.Services.Store.StoreContext.getDefault();
-            storeContext.getCustomerPurchaseResultsAsync().then(function (result) {
-                // "pro_upgrade" must match the Add-on Store ID registered in Microsoft Partner Center
-                const hasLicense = result.licenses.has("pro_upgrade");
-                if (hasLicense) {
-                    localStorage.setItem('black_cat_bomber_pro', 'true');
-                    isProVersion = true;
-                    applyProUpgradeUI();
-                    draw();
-                }
-            });
-        } catch (e) {
-            console.error("Failed to fetch licenses from Microsoft Store: ", e);
-        }
-    }
-}
-
-function applyProUpgradeUI() {
-    // 1. Hide Ad slots
-    const adBanner = document.getElementById('ad-banner');
-    if (adBanner) adBanner.classList.add('hidden');
-    
-    // 2. Show pro badge
-    document.getElementById('pro-badge').classList.remove('hidden');
-    
-    // 3. Hide / disable Go Pro buttons
-    document.getElementById('open-shop-btn').classList.add('hidden');
-    const hint = document.querySelector('.shop-hint');
-    if (hint) hint.textContent = 'Pro Version active! Thank you for your support! 💎';
-    
-    // 4. Unlock all premium skin buttons
-    const skinButtons = document.querySelectorAll('.skin-btn');
-    skinButtons.forEach(btn => {
-        const skin = btn.getAttribute('data-skin');
-        if (skin !== 'default') {
-            btn.classList.remove('locked');
-            // Remove the lock emoji from button text
-            if (skin === 'calico') btn.textContent = '🎨 Calico';
-            if (skin === 'siamese') btn.textContent = '🎨 Siamese';
-            if (skin === 'cyber') btn.textContent = '🎨 Cyber';
-        }
-    });
-}
-
-function simulatePurchase() {
-    // 1. If running in production Windows AppX package, trigger native Store flow
-    if (typeof Windows !== 'undefined' && Windows.Services && Windows.Services.Store) {
-        try {
-            const storeContext = Windows.Services.Store.StoreContext.getDefault();
-            const storeId = "pro_upgrade"; // Must match Add-on ID in Partner Center
-            
-            // Displays secure native Windows overlay payment dialog
-            storeContext.requestPurchaseAsync(storeId).then(function (result) {
-                if (result.status === Windows.Services.Store.StorePurchaseStatus.succeeded) {
-                    playMeow();
-                    localStorage.setItem('black_cat_bomber_pro', 'true');
-                    isProVersion = true;
-                    applyProUpgradeUI();
-                    
-                    // Close shop modal
-                    document.getElementById('shop-modal').classList.add('hidden');
-                    
-                    // Unlock skin Calico
-                    currentSkin = 'calico';
-                    const skinButtons = document.querySelectorAll('.skin-btn');
-                    skinButtons.forEach(btn => {
-                        btn.classList.remove('active');
-                        if (btn.getAttribute('data-skin') === 'calico') {
-                            btn.classList.add('active');
-                        }
-                    });
-                    
-                    // Check if stuck at Level 10 free clearance screen
-                    if (isLevelCleared && currentLevel === 10) {
-                        document.getElementById('overlay-emoji').textContent = '🎉🐈‍⬛';
-                        document.getElementById('overlay-title').textContent = 'Pro Unlocked!';
-                        document.getElementById('overlay-desc').textContent = 'Pro version active! Level 11 is now unlocked. Press Next Level to continue!';
-                        document.getElementById('overlay-action-btn').textContent = 'Next Level ⏩';
-                    }
-                    
-                    draw();
-                    alert("Thank you! Pro Version successfully activated. Custom Calico Cat skin applied! 🐾");
-                } else {
-                    alert("Purchase was not completed or failed. (Status: " + result.status + ")");
-                }
-            });
-        } catch (e) {
-            alert("Error triggering Store payment: " + e.message);
-        }
-    } else {
-        // 2. Fallback Mockup for Mac local browser testing
-        playMeow();
-        localStorage.setItem('black_cat_bomber_pro', 'true');
-        isProVersion = true;
-        applyProUpgradeUI();
-        
-        document.getElementById('shop-modal').classList.add('hidden');
-        
-        currentSkin = 'calico';
-        const skinButtons = document.querySelectorAll('.skin-btn');
-        skinButtons.forEach(btn => {
-            btn.classList.remove('active');
-            if (btn.getAttribute('data-skin') === 'calico') {
-                btn.classList.add('active');
-            }
-        });
-        
-        if (isLevelCleared && currentLevel === 10) {
-            document.getElementById('overlay-emoji').textContent = '🎉🐈‍⬛';
-            document.getElementById('overlay-title').textContent = 'Pro Unlocked!';
-            document.getElementById('overlay-desc').textContent = 'Pro version active! Level 11 is now unlocked. Press Next Level to continue!';
-            document.getElementById('overlay-action-btn').textContent = 'Next Level ⏩';
-        }
-        
-        draw();
-        alert("Thank you! Pro Version successfully activated. Custom Calico Cat skin applied! (Local Mockup Mode on Mac) 🐾");
-    }
-}
+// 10. Standalone Pro Version configurations
+// Shop modals and external monetization APIs are disabled for the Pro version.
 
 // 11. Confetti Animation Loops (victory particle generator)
 
@@ -1183,10 +1047,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('overlay-action-btn').addEventListener('click', () => {
         playClick();
         if (isLevelCleared) {
-            if (currentLevel === 10 && !isProVersion) {
-                // Open shop modal for upgrade
-                document.getElementById('shop-modal').classList.remove('hidden');
-            } else if (currentLevel === 40) {
+            if (currentLevel === 40) {
                 // Ultimate victory, restart game
                 startNewGame();
             } else {
@@ -1195,27 +1056,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             startNewGame();
         }
-    });
-    
-    // Shop modals
-    document.getElementById('open-shop-btn').addEventListener('click', () => {
-        playClick();
-        document.getElementById('shop-modal').classList.remove('hidden');
-    });
-    
-    document.getElementById('close-shop-btn').addEventListener('click', () => {
-        playClick();
-        document.getElementById('shop-modal').classList.add('hidden');
-    });
-    
-    document.getElementById('purchase-btn').addEventListener('click', () => {
-        simulatePurchase();
-    });
-    
-    // Close ad banner trigger (simulates ad close)
-    document.getElementById('close-ad-btn').addEventListener('click', () => {
-        playClick();
-        alert("Ads can be disabled permanently by upgrading to the Pro Version in our Shop! 💎");
     });
     
     // Interactive event to unlock AudioContext
@@ -1230,21 +1070,15 @@ document.addEventListener('DOMContentLoaded', () => {
             playClick();
             const skin = btn.getAttribute('data-skin');
             
-            if (btn.classList.contains('locked')) {
-                // If skin is locked, open the shop upgrade popup
-                document.getElementById('shop-modal').classList.remove('hidden');
-            } else {
-                // Apply skin
-                currentSkin = skin;
-                skinButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                draw(); // Redraw immediately to reflect new skin
-            }
+            // Apply skin (all skins are unlocked by default in Pro version)
+            currentSkin = skin;
+            skinButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            draw(); // Redraw immediately to reflect new skin
         });
     });
 
     // Start game engine!
-    loadPurchaseState();
     startNewGame();
     gameLoop();
 });
