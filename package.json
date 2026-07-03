@@ -9,7 +9,7 @@
     "build": "electron-builder"
   },
   "build": {
-    "appId": "59513Lukes.BlackCatBomberCozyBlastPro",
+    "appId": "59513Lukes.BlackCatBomberMeowCozyBlastPro",
     "productName": "Black Cat Bomber: Meow Cozy Blast Pro",
     "win": {
       "target": [
@@ -19,7 +19,7 @@
     "appx": {
       "publisher": "CN=5B8EDAC0-7E93-4119-961E-9118180BF0FD",
       "publisherDisplayName": "Kocur",
-      "identityName": "59513Lukes.BlackCatBomberCozyBlastPro",
+      "identityName": "59513Lukes.BlackCatBomberMeowCozyBlastPro",
       "applicationId": "MeowCozyBlastPro",
       "displayName": "Black Cat Bomber: Meow Cozy Blast Pro"
     },
