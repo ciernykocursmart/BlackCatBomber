@@ -1,7 +1,7 @@
 {
-  "name": "black-cat-bomber",
+  "name": "black-cat-bomber-pro",
   "version": "1.0.0",
-  "description": "Black Cat Bomber: Meow Cozy Blast - Cozy Maze Arcade Game",
+  "description": "Black Cat Bomber: Meow Cozy Blast Pro - Paid Arcade Game",
   "author": "Kocur",
   "main": "src/main.js",
   "scripts": {
@@ -9,8 +9,8 @@
     "build": "electron-builder"
   },
   "build": {
-    "appId": "59513Lukes.BlackCatBomberGame",
-    "productName": "Black Cat Bomber: Meow Cozy Blast",
+    "appId": "59513Lukes.BlackCatBomberCozyBlastPro",
+    "productName": "Black Cat Bomber: Meow Cozy Blast Pro",
     "win": {
       "target": [
         "appx"
@@ -19,8 +19,9 @@
     "appx": {
       "publisher": "CN=5B8EDAC0-7E93-4119-961E-9118180BF0FD",
       "publisherDisplayName": "Kocur",
-      "identityName": "59513Lukes.BlackCatBomberGame",
-      "applicationId": "MeowCozyBlast"
+      "identityName": "59513Lukes.BlackCatBomberCozyBlastPro",
+      "applicationId": "MeowCozyBlastPro",
+      "displayName": "Black Cat Bomber: Meow Cozy Blast Pro"
     },
     "directories": {
       "output": "dist"
